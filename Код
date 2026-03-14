@@ -1,0 +1,24 @@
+
+from telegram import Update
+from telegram.ext import Updater, CommandHandler, CallbackContext
+
+# Функция, которая срабатывает на команду /start
+def start(update: Update, context: CallbackContext):
+    update.message.reply_text('Привет! Я бот, созданный с нуля.')
+
+def main():
+    TOKEN = 'ВАШ_ТОКЕН_ТУТ'  # Вставьте сюда ваш токен
+
+    # Создаем updater и получаем dispatcher
+    updater = Updater(TOKEN, use_context=True)
+    dp = updater.dispatcher
+
+    # Регистрируем обработчик для команды /start
+    dp.add_handler(CommandHandler('start', start))
+
+    # Запускаем бота
+    updater.start_polling()
+    updater.idle()
+
+if __name__ == '__main__':
+    main()
